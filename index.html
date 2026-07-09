@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameSense AI | Inteligência Preditiva de Futebol</title>
+
+    <meta name="description"
+        content="Sistema inteligente de análise preditiva para futebol utilizando estatísticas avançadas e Inteligência Artificial.">
+
+    <meta name="author" content="João Vitor">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/animations.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!--======================================
+                SIDEBAR
+    =======================================-->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-futbol"></i>
+
+            <h2>GameSense AI</h2>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li class="active">
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#analysis">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        IA Preditiva
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#teams">
+
+                        <i class="fa-solid fa-earth-americas"></i>
+
+                        Seleções
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#clubs">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Clubes
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#players">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Jogadores
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#history">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        Histórico
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#settings">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        Configurações
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </aside>
+
+    <!--======================================
+            CONTAINER
+    =======================================-->
+
+    <div class="container">
+
+        <!--======================================
+                    HEADER
+        =======================================-->
+
+        <header>
+
+            <div class="header-title">
+
+                <h1>
+
+                    Dashboard
+
+                </h1>
+
+                <p>
+
+                    Sistema Inteligente de Análise Preditiva
+
+                </p>
+
+            </div>
+
+            <div class="profile">
+
+                <button class="notification">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </button>
+
+                <img src="assets/images/avatar.png" alt="Avatar">
+
+            </div>
+
+        </header>
+
+        <!--======================================
+                    HERO
+        =======================================-->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <span>
+
+                    Inteligência Artificial para Futebol
+
+                </span>
+
+                <h2>
+
+                    Analise Seleções, Clubes e Jogadores utilizando IA
+
+                </h2>
+
+                <p>
+
+                    Compare estatísticas ofensivas, defensivas, desempenho recente,
+                    influência dos atletas e obtenha previsões inteligentes para cada confronto.
+
+                </p>
+
+                <button id="startAnalysis">
+
+                    Começar Análise
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!--======================================
+            PAINEL PRINCIPAL
+        =======================================-->
+
+        <main>
+
+            <!--======================================
+                PAINEL DE ANÁLISE
+            =======================================-->
+
+            <section id="analysis" class="analysis-panel">
+
+                <div class="panel-header">
+
+                    <h2>
+
+                        IA Preditiva
+
+                    </h2>
+
+                    <p>
+
+                        Escolha as equipes para iniciar a análise.
+
+                    </p>
+
+                </div>
+
+                <div class="analysis-grid">
+
+                    <!-- Time Casa -->
+
+                    <div class="field">
+
+                        <label>
+
+                            Equipe Mandante
+
+                        </label>
+
+                        <select id="homeTeam">
+
+                            <option selected disabled>
+
+                                Selecione...
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Time Visitante -->
+
+                    <div class="field">
+
+                        <label>
+
+                            Equipe Visitante
+
+                        </label>
+
+                        <select id="awayTeam">
+
+                            <option selected disabled>
+
+                                Selecione...
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Jogador -->
+
+                    <div class="field">
+
+                        <label>
+
+                            Jogador em Destaque
+
+                        </label>
+
+                        <select id="player">
+
+                            <option selected disabled>
+
+                                Escolha...
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Competição -->
+
+                    <div class="field">
+
+                        <label>
+
+                            Competição
+
+                        </label>
+
+                        <select id="competition">
+
+                            <option>
+
+                                Copa do Mundo
+
+                            </option>
+
+                            <option>
+
+                                Eliminatórias
+
+                            </option>
+
+                            <option>
+
+                                UEFA Nations League
+
+                            </option>
+
+                            <option>
+
+                                Copa América
+
+                            </option>
+
+                            <option>
+
+                                Champions League
+
+                            </option>
+
+                            <option>
+
+                                Brasileirão
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="generate">
+
+                    <button id="generatePrediction">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Gerar Análise Inteligente
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ================================
+                PARTIDAS ANALISADAS
+            ================================ -->
+
+
+            <section class="matches-section">
+
+
+                <div class="section-title">
+
+                    <h2>
+                        Jogos em análise
+                    </h2>
+
+
+                    <p>
+                        Previsões geradas pela GameSense AI
+                    </p>
+
+                </div>
+
+
+
+                <div 
+                id="matchesContainer"
+                class="dashboard-grid">
+
+
+                </div>
+
+
+            </section>
+
+            <!--======================================
+                CARDS DE ESTATÍSTICAS
+            =======================================-->
+
+            <section class="stats-cards">
+
+                <article class="stat-card">
+
+                    <div class="card-icon blue">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+
+                    <div class="card-info">
+
+                        <span>Probabilidade de Vitória</span>
+
+                        <h3 id="winProbability">--%</h3>
+
+                        <small>Calculado pela IA</small>
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="card-icon green">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <div class="card-info">
+
+                        <span>Gols Esperados (xG)</span>
+
+                        <h3 id="expectedGoals">--</h3>
+
+                        <small>Média estimada</small>
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="card-icon yellow">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+
+                    <div class="card-info">
+
+                        <span>Escanteios</span>
+
+                        <h3 id="corners">--</h3>
+
+                        <small>Previsão da IA</small>
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="card-icon red">
+                        <i class="fa-solid fa-square"></i>
+                    </div>
+
+                    <div class="card-info">
+
+                        <span>Cartões</span>
+
+                        <h3 id="cards">--</h3>
+
+                        <small>Total esperado</small>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!--======================================
+                    RESUMO IA
+            =======================================-->
+
+            <section class="summary-section">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        Resumo Inteligente
+
+                    </h2>
+
+                </div>
+
+                <div class="summary-box">
+
+                    <p id="aiSummary">
+
+                        Selecione duas equipes para que a IA gere uma análise completa do confronto.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!--======================================
+                PROBABILIDADES
+            =======================================-->
+
+            <section class="prediction-grid">
+
+                <div class="prediction-card">
+
+                    <h3>Vitória Mandante</h3>
+
+                    <div class="progress">
+
+                        <div id="homeProgress"></div>
+
+                    </div>
+
+                    <span id="homePercent">0%</span>
+
+                </div>
+
+                <div class="prediction-card">
+
+                    <h3>Empate</h3>
+
+                    <div class="progress">
+
+                        <div id="drawProgress"></div>
+
+                    </div>
+
+                    <span id="drawPercent">0%</span>
+
+                </div>
+
+                <div class="prediction-card">
+
+                    <h3>Vitória Visitante</h3>
+
+                    <div class="progress">
+
+                        <div id="awayProgress"></div>
+
+                    </div>
+
+                    <span id="awayPercent">0%</span>
+
+                </div>
+
+            </section>
+
+            <!--======================================
+                    DASHBOARD
+            =======================================-->
+
+            <section class="dashboard-grid">
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <h2>
+
+                            Radar Comparativo
+
+                        </h2>
+
+                    </div>
+
+                    <canvas id="radarChart"></canvas>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="card-header">
+
+                        <h2>
+
+                            Estatísticas Gerais
+
+                        </h2>
+
+                    </div>
+
+                    <canvas id="barChart"></canvas>
+
+                </div>
+
+                <div class="card">
+
+                <h3>
+                Probabilidade IA
+                </h3>
+
+                <canvas id="probabilityChart"></canvas>
+
+                </div>
+
+
+
+                <div class="card">
+
+                <h3>
+                Comparação de desempenho
+                </h3>
+
+                <canvas id="performanceChart"></canvas>
+
+                </div>
+
+
+
+                <div class="card">
+
+                <div id="aiConfidence">
+
+                Confiança IA:
+
+                </div>
+
+                </div>
+
+            </section>
+
+            <!--======================================
+                    ANÁLISE DETALHADA
+            =======================================-->
+
+            <section class="details-grid">
+
+                <article class="detail-card">
+
+                    <h3>
+
+                        Ataque
+
+                    </h3>
+
+                    <ul>
+
+                        <li>Média de gols: <span id="attackGoals">--</span></li>
+
+                        <li>Finalizações: <span id="shots">--</span></li>
+
+                        <li>Precisão: <span id="accuracy">--</span></li>
+
+                    </ul>
+
+                </article>
+
+                <article class="detail-card">
+
+                    <h3>
+
+                        Defesa
+
+                    </h3>
+
+                    <ul>
+
+                        <li>Gols sofridos: <span id="goalsAgainst">--</span></li>
+
+                        <li>Desarmes: <span id="tackles">--</span></li>
+
+                        <li>Interceptações: <span id="interceptions">--</span></li>
+
+                    </ul>
+
+                </article>
+
+                <article class="detail-card">
+
+                    <h3>
+
+                        Posse de Bola
+
+                    </h3>
+
+                    <ul>
+
+                        <li>Posse média: <span id="possession">--</span></li>
+
+                        <li>Passes: <span id="passes">--</span></li>
+
+                        <li>Precisão: <span id="passAccuracy">--</span></li>
+
+                    </ul>
+
+                </article>
+
+            </section>
+
+            <!--======================================
+                    HISTÓRICO
+            =======================================-->
+
+            <section id="history" class="history">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        Últimas Análises
+
+                    </h2>
+
+                </div>
+
+                <div id="historyContainer" class="history-container">
+
+                    <div class="history-empty">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <p>
+
+                            Nenhuma análise realizada.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+                        <!--======================================
+                    FOOTER
+            =======================================-->
+
+        </main>
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <h3>GameSense AI</h3>
+
+                <p>
+                    Sistema Inteligente de Análise Preditiva de Futebol.
+                </p>
+
+            </div>
+
+            <div class="footer-right">
+
+                <span>
+
+                    Desenvolvido por João Vitor © 2026
+
+                </span>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!--======================================
+            LOADING IA
+    =======================================-->
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+
+        <div class="loading-box">
+
+            <div class="loader"></div>
+
+            <h2>
+
+                GameSense AI
+
+            </h2>
+
+            <p>
+
+                Analisando estatísticas...
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!--======================================
+            MODAL JOGADOR
+    =======================================-->
+
+    <div id="playerModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="modal-header">
+
+                <img id="playerPhoto"
+                    src="assets/images/default-player.png"
+                    alt="Jogador">
+
+                <div>
+
+                    <h2 id="modalPlayerName">
+
+                        Jogador
+
+                    </h2>
+
+                    <span id="modalPlayerTeam">
+
+                        Equipe
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="player-stat">
+
+                    <span>Overall</span>
+
+                    <strong id="overall">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="player-stat">
+
+                    <span>Gols</span>
+
+                    <strong id="goals">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="player-stat">
+
+                    <span>Assistências</span>
+
+                    <strong id="assists">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+                <div class="player-stat">
+
+                    <span>Nota Média</span>
+
+                    <strong id="rating">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--======================================
+            TOAST
+    =======================================-->
+
+    <div id="toast" class="toast hidden">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+
+            Sucesso
+
+        </span>
+
+    </div>
+
+    <!--======================================
+            SCRIPTS
+    =======================================-->
+
+    <!-- Dados -->
+
+    <script src="data/teams.js"></script>
+
+    <script src="data/clubs.js"></script>
+
+    <script src="data/players.js"></script>
+
+    <script src="data/analysis.js"></script>
+
+    <!-- JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/data.js"></script>
+
+    <script src="js/ai.js"></script>
+
+    <script src="js/charts.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
